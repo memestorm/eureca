@@ -161,7 +161,7 @@ def table_transforms():
     rand_b = [rng.randint(0, upper) for _ in range(N)]
 
     transforms = {
-        "Random": lambda n: rand_b[operands.index(n)] if n in operands else rng.randint(0, upper),
+        "Random": None,  # handled separately by index-based iteration below
         "n >> 1": lambda n: n >> 1,
         "rotate(1)": lambda n: rotate_bits(n, 1, bw),
         "Gray code": lambda n: gray_code(n),

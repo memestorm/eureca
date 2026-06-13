@@ -50,4 +50,4 @@ hand-constructed fields.
 
 ## Paper
 
-The paper is in `paper/paper.md` (Markdown) and `paper/carry_active_spans.tex` (LaTeX).
+The paper is in `paper/paper.md`.

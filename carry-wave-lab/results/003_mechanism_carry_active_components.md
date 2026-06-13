@@ -1,3 +1,5 @@
+> **Historical research log.** Some metric definitions and values in this file were superseded by the canonical metric audit in `output/metric_audit_report.md` and the final paper in `paper/paper.md`.
+
 # Result 003: The Mechanism — Carry-Active Connected Components
 
 **Date:** 2026-06-12  

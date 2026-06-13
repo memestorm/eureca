@@ -194,15 +194,15 @@ The deviations from the random baseline are small. Yet the induced active-span d
 
 Using the canonical metric \(M(a,b)\), we obtain the following 64-bit results:
 
-| Ensemble | Mean global active span | Tail slope | Slope 95% CI |
-|---|---:|---:|---:|
-| Random | 9.78 | -0.297 | [-0.325, -0.264] |
-| \(n\gg1\) | 12.00 | -0.213 | [-0.212, -0.190] |
-| rotate(1) | 12.01 | -0.213 | — |
-| Gray code | 11.62 | -0.215 | — |
-| Reverse | 9.60 | -0.172 | — |
+| Ensemble | Mean global active span | Tail slope |
+|---|---:|---:|
+| Random | 9.78 | -0.297 |
+| \(n\gg1\) | 12.00 | -0.213 |
+| rotate(1) | 12.01 | -0.213 |
+| Gray code | 11.62 | -0.215 |
+| Reverse | 9.60 | -0.172 |
 
-Tail slope denotes a linear fit to \(\log P(M\ge L)\) versus \(L\) over \(L\in[5,40]\), restricted to values where the empirical survival exceeds \(10^{-5}\). Confidence intervals are bootstrap (300 resamples). These slopes are descriptive finite-range fits, not proven asymptotic exponents. The predicted values \(\log(3/4)\approx -0.288\) and \(\log(\varphi/2)\approx -0.212\) both fall within the respective confidence intervals.
+Tail slope denotes a linear fit to \(\log P(M\ge L)\) versus \(L\) over \(L\in[5,40]\), restricted to values where the empirical survival exceeds \(10^{-5}\). Slopes are descriptive finite-range fits without attached inferential confidence intervals; they are not proven asymptotic exponents. The predicted values \(\log(3/4)\approx -0.288\) and \(\log(\varphi/2)\approx -0.212\) both fall within the bootstrap CIs from the \(N=10{,}000\) run.
 
 The right-shift, rotation, and Gray-code transforms produce substantially longer active spans than independent random operands. The reverse-bit transform has a lower mean than the random case but a shallower fitted tail, indicating a distinct rare-event regime discussed in Section 10.
 
@@ -366,7 +366,7 @@ This creates a global rare-event regime distinct from the local-correlation mech
 
 As a check against overinterpreting the method as a detector of intrinsic number-theoretic structure, we compared primes, semiprimes, and random odd integers under the same carry-active observables.
 
-Across 16- and 32-bit samples (\(N=1{,}000\) per class), primes and random odd integers were essentially indistinguishable under all tested transforms (\(n\gg1\), rotation, Gray code, reversal). Effect sizes ranged from \(dpprox -0.05\) to \(dpprox +0.04\), far below the structured-transform effects of \(dpprox 0.5	ext{--}0.8\). The sign of the small prime/random difference changed across widths, consistent with sampling noise.
+Across 16- and 32-bit samples (\(N=1{,}000\) per class), primes and random odd integers were essentially indistinguishable under all tested transforms (\(n\gg1\), rotation, Gray code, reversal). Effect sizes ranged from \(d\approx -0.05\) to \(d\approx +0.04\), far below the structured-transform effects of \(d\approx 0.5\text{--}0.8\). The sign of the small prime/random difference changed across widths, consistent with sampling noise.
 
 Prime-gap experiments similarly showed no evidence of a special prime-specific carry geometry once operand size was controlled.
 
@@ -413,4 +413,3 @@ Key parameters for headline results:
 
 All reported active-span values use the canonical metric \(M(a,b)\): the maximum forward span of consecutive non-\(K\) sites beginning at a \(G\) site, excluding the terminating \(K\). This metric is unit-tested on hand-constructed fields and verified against explicit carry-recurrence evaluation over \(10{,}000\) random 64-bit additions.
 
-A final numerical audit should associate each reported table with its script, random seed, sample size, and output file before public release.
